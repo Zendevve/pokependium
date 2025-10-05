@@ -1,45 +1,67 @@
-# Pokédex Web Application 🔴⚪
+# 🎮 Modern Pokédex Web Application
 
-An authentic, interactive digital Pokédex that replicates the look and feel of the iconic in-game device. Built with Next.js 15, TypeScript, and the PokeAPI.
+A beautiful, feature-rich Pokédex built with Next.js 15, TypeScript, and the PokeAPI. Experience all 1000+ Pokémon with a modern, professional interface designed for both casual fans and competitive players.
 
-![Pokédex Preview](https://img.shields.io/badge/Pokemon-Pokedex-DC0A2D?style=for-the-badge&logo=pokemon&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=for-the-badge&logo=typescript)
+![TailwindCSS](https://img.shields.io/badge/Tailwind-4.0-38bdf8?style=for-the-badge&logo=tailwind-css)
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
 ## ✨ Features
 
-### Core Features (MVP - Phase 1)
-- ✅ **Authentic Pokédex UI** - Classic Gen 3-inspired design with animated LED indicators
-- ✅ **Pokémon List View** - Browse all Pokémon with beautiful cards showing sprites and types
-- ✅ **Search Functionality** - Real-time search by name or Pokédex number
-- ✅ **Detailed Pokémon View** - Comprehensive information including:
-  - Official artwork and sprites
-  - Base stats with animated progress bars
-  - Abilities (regular and hidden)
-  - Pokédex entries
-  - Physical characteristics (height, weight)
-  - Gender ratios
-  - Type badges with authentic colors
-- ✅ **Favorites System** - Mark and save your favorite Pokémon (persisted in localStorage)
-- ✅ **Responsive Design** - Works seamlessly on desktop, tablet, and mobile
-- ✅ **Smooth Animations** - Framer Motion powered transitions
+### 🎯 Core Features
+- **Modern UI/UX** - Clean, professional design with smooth animations
+- **1000+ Pokémon** - Complete Pokédex from Gen I to Gen IX
+- **Real-time Search** - Instant search by name or number
+- **Advanced Filtering** - Filter by generation, type, and sort options
+- **Responsive Design** - Perfect on mobile, tablet, and desktop (up to 5-column grid)
 
-### Technical Features
-- ⚡ **Fast Performance** - React Query caching with 24-hour stale time
-- 🎨 **Modern UI** - TailwindCSS v4 with custom Pokédex color palette
-- 🔄 **Pagination** - Efficient data loading with 20 Pokémon per page
-- 🎯 **Type Safety** - Full TypeScript support with comprehensive type definitions
-- 📦 **Optimized Images** - Next.js Image optimization for sprites and artwork
+### 📊 Strategic Tools
+- **Stat Comparison** - Side-by-side Pokémon comparison
+- **Type Effectiveness** - Complete type matchup calculator
+- **Evolution Chains** - Visual evolution paths with methods
+- **Ability Details** - Interactive tooltips with full descriptions
+- **Base Stats** - Animated stat bars with color coding
 
-## 🚀 Getting Started
+### 🌟 Premium Features
+- **Shiny Sprites** - Toggle between normal and shiny forms
+- **Quick Preview** - Hover cards to see stats instantly
+- **Favorites System** - Save and export your collection
+- **Loading Skeletons** - Modern loading states
+- **Toast Notifications** - Instant feedback on actions
+- **Compare Mode** - Detailed stat comparisons
+
+## 🚀 Demo
+
+### Screenshots
+- **Main View**: Browse all Pokémon in a modern grid
+- **Detail View**: Comprehensive stats, abilities, and evolution chains
+- **Compare Mode**: Side-by-side stat comparison
+- **Favorites**: Manage your collection with export functionality
+
+## 🛠️ Tech Stack
+
+- **Framework**: Next.js 15 (App Router)
+- **Language**: TypeScript 5.0
+- **Styling**: TailwindCSS v4
+- **Animations**: Framer Motion
+- **State Management**: Zustand
+- **Data Fetching**: TanStack Query (React Query)
+- **API**: PokeAPI v2
+- **Icons**: Lucide React
+- **HTTP Client**: Axios
+
+## 📦 Installation
 
 ### Prerequisites
 - Node.js 18+ 
 - npm, yarn, pnpm, or bun
 
-### Installation
+### Setup
 
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/YOUR_USERNAME/pokedex-app.git
    cd pokedex-app
    ```
 
@@ -48,12 +70,12 @@ An authentic, interactive digital Pokédex that replicates the look and feel of 
    npm install
    ```
 
-3. **Run the development server**
+3. **Run development server**
    ```bash
    npm run dev
    ```
 
-4. **Open your browser**
+4. **Open browser**
    Navigate to [http://localhost:3000](http://localhost:3000)
 
 ### Build for Production
@@ -63,126 +85,152 @@ npm run build
 npm start
 ```
 
-## 🛠️ Tech Stack
-
-- **Framework:** Next.js 15 (App Router)
-- **Language:** TypeScript
-- **Styling:** TailwindCSS v4
-- **State Management:** Zustand (favorites)
-- **Data Fetching:** TanStack Query (React Query)
-- **Animations:** Framer Motion
-- **Icons:** Lucide React
-- **API:** PokeAPI (https://pokeapi.co)
-
 ## 📁 Project Structure
 
 ```
 pokedex-app/
-├── app/                    # Next.js app directory
-│   ├── layout.tsx         # Root layout with providers
-│   ├── page.tsx           # Main Pokédex page
-│   └── globals.css        # Global styles & Pokédex theme
+├── app/                      # Next.js app directory
+│   ├── layout.tsx           # Root layout with providers
+│   ├── page.tsx             # Main application page
+│   └── globals.css          # Global styles
 ├── components/
-│   ├── pokedex/           # Pokédex device components
-│   │   └── pokedex-frame.tsx
-│   ├── pokemon/           # Pokémon-specific components
+│   ├── layout/              # Layout components
+│   │   └── navbar.tsx       # Navigation bar
+│   ├── pokemon/             # Pokémon components
 │   │   ├── pokemon-card.tsx
 │   │   ├── pokemon-list.tsx
 │   │   ├── pokemon-detail.tsx
-│   │   └── search-bar.tsx
-│   └── ui/                # Reusable UI components
-│       └── type-badge.tsx
+│   │   ├── pokemon-compare.tsx
+│   │   ├── evolution-chain.tsx
+│   │   ├── type-effectiveness.tsx
+│   │   ├── ability-tooltip.tsx
+│   │   ├── stats-preview-tooltip.tsx
+│   │   ├── favorites-view.tsx
+│   │   ├── search-bar.tsx
+│   │   └── pokemon-filters.tsx
+│   └── ui/                  # Reusable UI components
+│       ├── type-badge.tsx
+│       └── skeleton.tsx
 ├── lib/
-│   ├── api/               # API service layer
+│   ├── api/                 # API service layer
 │   │   └── pokeapi.ts
-│   ├── providers/         # React providers
+│   ├── contexts/            # React contexts
+│   │   └── toast-context.tsx
+│   ├── providers/           # React providers
 │   │   └── query-provider.tsx
-│   ├── store/             # Zustand stores
-│   │   └── favorites.ts
-│   └── utils.ts           # Utility functions
+│   ├── store/               # Zustand stores
+│   │   ├── favorites.ts
+│   │   └── compare.ts
+│   └── utils/               # Utility functions
+│       ├── utils.ts
+│       └── type-effectiveness.ts
 ├── types/
-│   └── pokemon.ts         # TypeScript type definitions
-└── public/                # Static assets
+│   └── pokemon.ts           # TypeScript definitions
+└── public/                  # Static assets
 ```
 
 ## 🎮 Usage
 
 ### Browsing Pokémon
-- Scroll through the paginated list of Pokémon
-- Use "Previous" and "Next" buttons to navigate pages
-- Click on any Pokémon card to view detailed information
+- Scroll through the grid of Pokémon cards
+- Use pagination controls to navigate pages
+- Hover over cards to see quick stats preview
 
-### Searching Pokémon
+### Searching & Filtering
 - Type in the search bar to find Pokémon by name or number
-- Results update in real-time as you type
-- Clear search to return to browse mode
+- Use filters to narrow by generation (I-IX) or type
+- Sort alphabetically or by Pokédex number
 
 ### Viewing Details
-- Click any Pokémon to open the detail modal
-- Navigate between Pokémon using "Previous" and "Next" buttons
-- Click the heart icon to add/remove from favorites
-- Press "X" or click outside the modal to close
+- Click any Pokémon card to open detailed view
+- Toggle shiny sprites with the button
+- View evolution chains, type effectiveness, and abilities
+- Navigate between Pokémon with Previous/Next buttons
 
-### Favorites
-- Click the heart icon on any Pokémon card or detail view
-- Your favorites are saved locally and persist across sessions
+### Comparing Pokémon
+- Click the compare icon on up to 2 Pokémon cards
+- Open comparison view from the navbar
+- See stat differences with visual indicators
+- Swap positions or remove Pokémon as needed
 
-## 🎨 Design Philosophy
+### Managing Favorites
+- Click the heart icon to add/remove favorites
+- Access favorites from the navbar
+- Export your collection as JSON
+- View statistics about your favorites
 
-The design is inspired by the classic Generation III Pokédex, featuring:
-- **Authentic Color Palette** - Pokédex Red (#DC0A2D) and Blue (#3B4CCA)
-- **Type Colors** - All 18 Pokémon type colors accurately represented
-- **Retro Elements** - LED indicators, CRT screen effects, D-pad controls
-- **Modern UX** - Smooth animations, responsive design, intuitive interactions
+## 🎨 Key Features Explained
 
-## 🔮 Roadmap
+### Type Effectiveness Calculator
+Displays complete type matchup information:
+- **Immune** (0×) - No damage
+- **Double Resistant** (¼×) - Quarter damage  
+- **Resistant** (½×) - Half damage
+- **Weak** (2×) - Double damage
+- **Double Weak** (4×) - Quadruple damage
 
-See [PRD.md](../PRD.md) for the complete product roadmap.
+### Evolution Chains
+- Visual tree showing all evolution stages
+- Evolution methods clearly displayed (level, stones, trade, etc.)
+- Clickable stages to navigate
+- Handles complex chains (e.g., Eevee's 8 evolutions)
 
-### Phase 2 (Planned)
-- Evolution chain visualization
-- Type effectiveness chart
-- Advanced filtering (by generation, type, region)
-- Move details
+### Quick Stats Preview
+Hover over any card to instantly see:
+- All 6 base stats
+- Total stat value
+- Abilities
+- Height and weight
 
-### Phase 3 (Planned)
-- Sound effects and Pokémon cries
-- Pokémon comparison mode
-- PWA support for offline usage
-- Performance optimizations
+## 🔧 Configuration
 
-### Phase 4 (Future)
-- Team builder
-- Dark mode toggle
-- Multiple language support
-- Pokémon quizzes and games
+### Environment Variables
+No environment variables required! The app uses the public PokeAPI.
 
-## 📚 API Reference
+### Customization
+- Edit `app/globals.css` for theme colors
+- Modify type colors in `:root` variables
+- Adjust grid columns in `pokemon-list.tsx`
 
-This project uses the [PokeAPI](https://pokeapi.co/) - a free RESTful Pokémon API.
+## 📊 Performance
 
-Key endpoints used:
-- `/pokemon/{id}` - Pokémon data
-- `/pokemon-species/{id}` - Species data and Pokédex entries
-- `/evolution-chain/{id}` - Evolution information
-- `/ability/{id}` - Ability details
-- `/type/{id}` - Type information
+- **React Query Caching**: 24-hour stale time for API data
+- **Image Optimization**: Next.js Image component
+- **Code Splitting**: Automatic with Next.js App Router
+- **Loading States**: Skeleton screens for perceived performance
+- **Debounced Search**: 300ms delay for search input
 
 ## 🤝 Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
 
-## 📄 License
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-This project is for educational purposes. Pokémon and Pokémon character names are trademarks of Nintendo.
+## 📝 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
 
 ## 🙏 Acknowledgments
 
-- [PokeAPI](https://pokeapi.co/) for providing the comprehensive Pokémon data
-- [Next.js](https://nextjs.org/) team for the amazing framework
-- The Pokémon Company for creating this amazing universe
-- All contributors and Pokémon fans worldwide
+- [PokeAPI](https://pokeapi.co/) - Comprehensive Pokémon data API
+- [Next.js](https://nextjs.org/) - React framework
+- [TailwindCSS](https://tailwindcss.com/) - Utility-first CSS
+- [Framer Motion](https://www.framer.com/motion/) - Animation library
+- The Pokémon Company - Creating this amazing universe
+
+## 📧 Contact
+
+- **GitHub**: [@YOUR_USERNAME](https://github.com/YOUR_USERNAME)
+- **Project Link**: [https://github.com/YOUR_USERNAME/pokedex-app](https://github.com/YOUR_USERNAME/pokedex-app)
+
+## ⭐ Star History
+
+If you find this project useful, please consider giving it a star!
 
 ---
 
-**Built with ❤️ by Pokémon fans, for Pokémon fans**
+**Built with ❤️ for Pokémon fans by Pokémon fans**
