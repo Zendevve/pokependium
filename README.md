@@ -224,8 +224,8 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ## 📧 Contact
 
-- **GitHub**: [@YOUR_USERNAME](https://github.com/YOUR_USERNAME)
-- **Project Link**: [https://github.com/YOUR_USERNAME/pokedex-app](https://github.com/YOUR_USERNAME/pokedex-app)
+- **GitHub**: [@Zendevve](https://github.com/Zendevve)
+- **Project Link**: [https://github.com/Zendevve/pokependium](https://github.com/Zendevve/pokependium)
 
 ## ⭐ Star History
 
