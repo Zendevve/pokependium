@@ -92,14 +92,20 @@ export const getSimplifiedPokemonList = async (
   return Promise.all(pokemonPromises);
 };
 
-// Search Pokemon by name or ID
+// Search Pokemon by name or ID (partial match)
 export const searchPokemon = async (
   query: string
 ): Promise<SimplifiedPokemon[]> => {
+  if (!query || query.trim().length === 0) {
+    return [];
+  }
+
+  const searchTerm = query.toLowerCase().trim();
+  
   // If query is a number, search by ID
-  if (!isNaN(Number(query))) {
+  if (!isNaN(Number(searchTerm))) {
     try {
-      const pokemon = await getPokemonById(Number(query));
+      const pokemon = await getPokemonById(Number(searchTerm));
       return [{
         id: pokemon.id,
         name: pokemon.name,
@@ -113,19 +119,33 @@ export const searchPokemon = async (
     }
   }
   
-  // Otherwise, search by name
+  // For name search, fetch all Pokemon and filter locally for partial matches
   try {
-    const pokemon = await getPokemonByName(query.toLowerCase());
-    return [{
-      id: pokemon.id,
-      name: pokemon.name,
-      image: pokemon.sprites.other['official-artwork'].front_default || 
-             pokemon.sprites.front_default || 
-             '',
-      types: pokemon.types.map((t) => t.type.name),
-    }];
+    // Fetch all Pokemon (up to Gen 9)
+    const allPokemon = await getSimplifiedPokemonList(1025, 0);
+    
+    // Filter by partial name match
+    const matches = allPokemon.filter(pokemon => 
+      pokemon.name.toLowerCase().includes(searchTerm) ||
+      pokemon.id.toString() === searchTerm
+    );
+    
+    return matches;
   } catch (error) {
-    return [];
+    // Fallback: try exact match with API
+    try {
+      const pokemon = await getPokemonByName(searchTerm);
+      return [{
+        id: pokemon.id,
+        name: pokemon.name,
+        image: pokemon.sprites.other['official-artwork'].front_default || 
+               pokemon.sprites.front_default || 
+               '',
+        types: pokemon.types.map((t) => t.type.name),
+      }];
+    } catch (fallbackError) {
+      return [];
+    }
   }
 };
 

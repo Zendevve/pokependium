@@ -33,6 +33,8 @@ A beautiful, feature-rich Pokédex built with Next.js 15, TypeScript, and the Po
 
 ## 🚀 Demo
 
+**Live Demo**: [View on GitHub Pages](https://zendevve.github.io/pokependium/)
+
 ### Screenshots
 - **Main View**: Browse all Pokémon in a modern grid
 - **Detail View**: Comprehensive stats, abilities, and evolution chains
@@ -61,8 +63,8 @@ A beautiful, feature-rich Pokédex built with Next.js 15, TypeScript, and the Po
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/YOUR_USERNAME/pokedex-app.git
-   cd pokedex-app
+   git clone https://github.com/Zendevve/pokependium.git
+   cd pokependium
    ```
 
 2. **Install dependencies**
@@ -84,6 +86,16 @@ A beautiful, feature-rich Pokédex built with Next.js 15, TypeScript, and the Po
 npm run build
 npm start
 ```
+
+### Deploy to GitHub Pages
+
+This project is configured for automatic deployment to GitHub Pages:
+
+1. **Enable GitHub Pages** in your repository settings (Settings → Pages → Source: GitHub Actions)
+2. **Push to main branch** - Deployment happens automatically
+3. **Access your site** at `https://zendevve.github.io/pokependium/`
+
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed deployment instructions.
 
 ## 📁 Project Structure
 

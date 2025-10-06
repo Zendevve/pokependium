@@ -24,17 +24,26 @@ export function PokemonList({
 }: PokemonListProps) {
   const [page, setPage] = useState(0);
 
+  // Determine if we need to fetch all Pokemon (for filtering/sorting)
+  const hasActiveFilters = filters.generation || (filters.types && filters.types.length > 0) || filters.sortBy === 'name';
+  const isSearchMode = searchQuery.trim().length > 0;
+
   // Query for Pokemon list
   const { data: rawPokemonList, isLoading, error } = useQuery<SimplifiedPokemon[]>({
-    queryKey: ['pokemon-list', page, searchQuery],
+    queryKey: ['pokemon-list', page, searchQuery, hasActiveFilters],
     queryFn: async () => {
       if (searchQuery.trim()) {
         // Search mode
         return searchPokemon(searchQuery);
       }
+      // If filters are active, fetch all Pokemon (up to Gen 9)
+      if (hasActiveFilters) {
+        return getSimplifiedPokemonList(1025, 0); // Fetch all Pokemon up to Gen 9
+      }
       // Normal pagination mode
       return getSimplifiedPokemonList(POKEMON_PER_PAGE, page * POKEMON_PER_PAGE);
     },
+    staleTime: 5 * 60 * 1000, // Cache for 5 minutes
   });
 
   // Apply filters and sorting
@@ -53,10 +62,12 @@ export function PokemonList({
       }
     }
 
-    // Filter by type
-    if (filters.type) {
+    // Filter by types (multiple)
+    if (filters.types && filters.types.length > 0) {
       filtered = filtered.filter((p) =>
-        p.types.some((t) => t.toLowerCase() === filters.type?.toLowerCase())
+        filters.types.some((filterType) =>
+          p.types.some((pokemonType) => pokemonType.toLowerCase() === filterType.toLowerCase())
+        )
       );
     }
 
@@ -116,15 +127,15 @@ export function PokemonList({
             No Pokémon found
           </p>
           <p className="text-gray-500 mt-2">
-            Try a different search term
+            {isSearchMode 
+              ? `No results for "${searchQuery}". Try a different search term or Pokédex number.`
+              : 'Try adjusting your filters'}
           </p>
         </div>
       </div>
     );
   }
 
-  const isSearchMode = searchQuery.trim().length > 0;
-  const hasActiveFilters = filters.generation || filters.type;
   const showPagination = !isSearchMode && !hasActiveFilters && pokemonList.length === POKEMON_PER_PAGE;
 
   return (
@@ -138,7 +149,7 @@ export function PokemonList({
             </span>
             Pokémon found
             {filters.generation && ` from Generation ${filters.generation}`}
-            {filters.type && ` of type ${filters.type.charAt(0).toUpperCase() + filters.type.slice(1)}`}
+            {filters.types && filters.types.length > 0 && ` with type${filters.types.length > 1 ? 's' : ''}: ${filters.types.map(t => t.charAt(0).toUpperCase() + t.slice(1)).join(', ')}`}
           </p>
         </div>
       )}

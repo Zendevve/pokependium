@@ -7,7 +7,7 @@ import { TypeBadge } from '@/components/ui/type-badge';
 
 export interface PokemonFilters {
   generation: string | null;
-  type: string | null;
+  types: string[];
   sortBy: 'number' | 'name';
 }
 
@@ -44,8 +44,12 @@ export function PokemonFiltersComponent({
     onFilterChange({ ...currentFilters, generation });
   };
 
-  const handleTypeChange = (type: string | null) => {
-    onFilterChange({ ...currentFilters, type });
+  const handleTypeChange = (type: string) => {
+    const currentTypes = currentFilters.types || [];
+    const newTypes = currentTypes.includes(type)
+      ? currentTypes.filter((t) => t !== type)
+      : [...currentTypes, type];
+    onFilterChange({ ...currentFilters, types: newTypes });
   };
 
   const handleSortChange = (sortBy: 'number' | 'name') => {
@@ -53,10 +57,10 @@ export function PokemonFiltersComponent({
   };
 
   const handleClearFilters = () => {
-    onFilterChange({ generation: null, type: null, sortBy: 'number' });
+    onFilterChange({ generation: null, types: [], sortBy: 'number' });
   };
 
-  const hasActiveFilters = currentFilters.generation || currentFilters.type;
+  const hasActiveFilters = currentFilters.generation || (currentFilters.types && currentFilters.types.length > 0);
 
   return (
     <div className="relative">
@@ -73,7 +77,7 @@ export function PokemonFiltersComponent({
         <span>Filters</span>
         {hasActiveFilters && (
           <span className="ml-1 bg-white text-[#DC0A2D] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">
-            {(currentFilters.generation ? 1 : 0) + (currentFilters.type ? 1 : 0)}
+            {(currentFilters.generation ? 1 : 0) + (currentFilters.types?.length || 0)}
           </span>
         )}
         <ChevronDown
@@ -124,7 +128,7 @@ export function PokemonFiltersComponent({
                           : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                       }`}
                     >
-                      {gen.label.split(' ')[0]}
+                      {gen.label.split(' (')[0]}
                     </button>
                   ))}
                 </div>
@@ -132,16 +136,14 @@ export function PokemonFiltersComponent({
 
               {/* Type Filter */}
               <div className="space-y-3">
-                <label className="text-sm font-bold text-gray-700">Type</label>
+                <label className="text-sm font-bold text-gray-700">Type (Multiple)</label>
                 <div className="grid grid-cols-3 gap-2">
                   {TYPES.map((type) => (
                     <button
                       key={type}
-                      onClick={() =>
-                        handleTypeChange(currentFilters.type === type ? null : type)
-                      }
+                      onClick={() => handleTypeChange(type)}
                       className={`relative overflow-hidden rounded-lg transition-all ${
-                        currentFilters.type === type
+                        currentFilters.types?.includes(type)
                           ? 'ring-4 ring-[#DC0A2D] scale-105'
                           : 'hover:scale-105'
                       }`}

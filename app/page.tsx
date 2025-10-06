@@ -19,7 +19,7 @@ export default function Home() {
   const [showFavorites, setShowFavorites] = useState(false);
   const [filters, setFilters] = useState<PokemonFilters>({
     generation: null,
-    type: null,
+    types: [],
     sortBy: 'number',
   });
 
